@@ -1,24 +1,51 @@
+<script setup>
+import { ref } from 'vue'
+
+const menuAberto = ref(false)
+
+const toggleMenu = () => {
+  menuAberto.value = !menuAberto.value
+}
+
+const fecharMenu = () => {
+  menuAberto.value = false
+}
+</script>
+
 <template>
   <nav class="navbar-container">
     <div class="navbar-floating">
       
-      <!-- O Logotipo Redondo + Texto -->
-      <a href="#" class="nav-logo">
+      <!-- LOGOTIPO REDONDO + TEXTO -->
+      <a href="#hero" class="nav-logo" @click="fecharMenu">
         <img src="../assets/logo.png" alt="Logotipo Pó de Fada" class="nav-logo-img">
         <span class="nav-brand-text">Pó de Fada</span>
       </a>
 
-      <!-- Links de Navegação com Linha Animada -->
-      <div class="nav-menu">
-        <a href="#sobre" class="nav-link">Sobre</a>
-        <a href="#servicos" class="nav-link">Serviços</a>
-        <a href="#duvidas" class="nav-link">Dúvidas</a>
-        <a href="#testemunhos" class="nav-link">Testemunhos</a>
+      <!-- LINKS DE NAVEGAÇÃO -->
+      <div class="nav-menu" :class="{ 'menu-active': menuAberto }">
+        <a href="#sobre" class="nav-link" @click="fecharMenu">Sobre</a>
+        <a href="#servicos" class="nav-link" @click="fecharMenu">Serviços</a>
+        <a href="#duvidas" class="nav-link" @click="fecharMenu">Dúvidas</a>
+        <a href="#testemunhos" class="nav-link" @click="fecharMenu">Testemunhos</a>
+        <a href="#contacto" class="btn-nav-contactar mobile-only" @click="fecharMenu">Contactar</a>
       </div>
 
-      <!-- Botão Contactar com Brilho Shimmer -->
+      <!-- BOTÃO CONTACTAR (DESKTOP) + BOTÃO HAMBÚRGUER (MOBILE) -->
       <div class="nav-actions">
-        <a href="#contacto" class="btn-nav-contactar">Contactar</a>
+        <a href="#contacto" class="btn-nav-contactar desktop-only">Contactar</a>
+        
+        <!-- BOTÃO HAMBÚRGUER COM ANIMAÇÃO PARA CRUZ -->
+        <button 
+          class="hamburger-btn" 
+          @click="toggleMenu" 
+          :class="{ 'is-active': menuAberto }" 
+          aria-label="Menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
       </div>
 
     </div>
@@ -26,31 +53,31 @@
 </template>
 
 <style scoped>
-/* ─── A ESTRUTURA GERAL (FLUTUANTE) ─── */
+/* ─── ESTRUTURA FLUTUANTE ─── */
 .navbar-container {
   position: fixed;
   top: 0;
   left: 0;
   width: 100%;
-  padding: 20px 24px 0 24px; /* Afasta a barra do topo do ecrã */
+  padding: 20px 24px 0 24px;
   z-index: 1000;
-  pointer-events: none; /* Garante que as margens vazias não bloqueiam cliques */
+  pointer-events: none;
 }
 
 .navbar-floating {
   max-width: 1200px;
   margin: 0 auto;
-  background: rgba(255, 255, 255, 0.85); /* Efeito vidro translúcido */
-  backdrop-filter: blur(12px); /* Desfoca o fundo com muita elegância */
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding: 12px 32px;
-  border-radius: 100px; /* Transforma a barra numa pílula flutuante */
+  border-radius: 100px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  box-shadow: 0 10px 30px rgba(153, 126, 189, 0.1); /* Sombra suave purpurina */
+  box-shadow: 0 10px 30px rgba(153, 126, 189, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.6);
-  pointer-events: auto; /* Devolve os cliques aos elementos internos */
+  pointer-events: auto;
 }
 
 /* ─── LOGOTIPO ─── */
@@ -73,20 +100,21 @@
 .nav-brand-text {
   font-size: 1.25rem;
   font-weight: 800;
-  color: var(--cor-texto-escuro, #2c3e50);
+  color: #2c3e50;
   letter-spacing: -0.5px;
 }
 
-/* ─── LINKS DO MENU (LINHA ANIMADA) ─── */
+/* ─── LINKS DO MENU ─── */
 .nav-menu {
   display: flex;
+  align-items: center;
   gap: 32px;
 }
 
 .nav-link {
   position: relative;
   text-decoration: none;
-  color: var(--cor-texto-escuro, #2c3e50);
+  color: #2c3e50;
   font-weight: 600;
   font-size: 1rem;
   padding: 6px 0;
@@ -94,10 +122,9 @@
 }
 
 .nav-link:hover {
-  color: #a87fff; /* Muda para um tom mágico ao pairar */
+  color: #a87fff;
 }
 
-/* A linha mágica que nasce por baixo */
 .nav-link::after {
   content: '';
   position: absolute;
@@ -112,15 +139,15 @@
 }
 
 .nav-link:hover::after {
-  width: 100%; /* Expande do centro para os lados */
+  width: 100%;
 }
 
-/* ─── BOTÃO CONTACTAR PREMIUM ─── */
+/* ─── BOTÃO CONTACTAR ─── */
 .btn-nav-contactar {
   position: relative;
   display: inline-block;
   background: linear-gradient(135deg, #e8dbff 0%, #c1d9ff 100%);
-  color: var(--cor-texto-escuro, #2c3e50);
+  color: #2c3e50;
   text-decoration: none;
   padding: 10px 24px;
   border-radius: 50px;
@@ -131,7 +158,6 @@
   overflow: hidden;
 }
 
-/* Efeito Shimmer Mini no botão da Nav */
 .btn-nav-contactar::after {
   content: '';
   position: absolute;
@@ -161,16 +187,87 @@
   100% { left: 150%; }
 }
 
-/* RESPONSIVIDADE (Ajuste rápido para Mobile) */
+.mobile-only { display: none; }
+.desktop-only { display: inline-block; }
+
+/* ─── BOTÃO HAMBÚRGUER (MOBILE) ─── */
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  padding: 6px;
+  width: 32px;
+  height: 32px;
+}
+
+.hamburger-btn span {
+  width: 24px;
+  height: 2.5px;
+  background-color: #2c3e50;
+  border-radius: 3px;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-origin: center;
+}
+
+/* ─── TRANSFORMAÇÃO EM CRUZ ('X') ─── */
+.hamburger-btn.is-active span:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+
+.hamburger-btn.is-active span:nth-child(2) {
+  opacity: 0;
+  transform: translateX(-10px);
+}
+
+.hamburger-btn.is-active span:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* ─── RESPONSIVIDADE ─── */
 @media (max-width: 768px) {
   .navbar-container {
     padding: 12px 12px 0 12px;
   }
+  
   .navbar-floating {
     padding: 10px 20px;
   }
+
+  .desktop-only { display: none; }
+  .mobile-only { display: inline-block; margin-top: 10px; }
+
+  .hamburger-btn {
+    display: flex;
+  }
+
   .nav-menu {
-    display: none; /* Temporariamente escondido no mobile até fazermos o menu hambúrguer */
+    position: fixed;
+    top: 75px;
+    right: 12px;
+    width: 220px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(16px);
+    border-radius: 20px;
+    flex-direction: column;
+    padding: 24px;
+    gap: 18px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+  }
+
+  .nav-menu.menu-active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
   }
 }
 </style>

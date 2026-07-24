@@ -100,7 +100,7 @@ const enviarFormulario = () => {
               <textarea id="mensagem" v-model="form.mensagem" rows="4" placeholder="Escreve aqui a tua mensagem..." required></textarea>
             </div>
 
-            <button type="submit" class="btn-submit">Enviar Mensagem ✨</button>
+            <button type="submit" class="btn-submit">Enviar Mensagem </button>
 
             <transition name="fade">
               <div v-if="enviado" class="success-msg">

@@ -318,4 +318,5 @@ const listaComentarios = ref([
   .testemunhos-title { font-size: 2.2rem; }
   .wave-top-testemunhos svg { height: 50px; }
 }
+
 </style>
