@@ -11,7 +11,7 @@
     <div class="valor-card">
         <h3>Pontualidade </h3>
     </div>
-</div>
+/div>
 
 
 .valores-grid{
@@ -24,4 +24,4 @@
     background-color: #faf6ff;
     text-align: center;
     border-radius: 16px;
-}
+}  
