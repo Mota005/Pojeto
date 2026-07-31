@@ -1,6 +1,18 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 
+/* ─── 1. Comentarios DO CARROSEL ─── */
+const currentComentario = ref(0)
+
+/* Funções para avançar e recuar nos comentários */
+const proxComentario = () => {
+  currentComentario.value = (currentComentario.value + 1) % listaComentarios.value.length
+}
+
+const comentarioAnterior = () => {
+  currentComentario.value = (currentComentario.value - 1 + listaComentarios.value.length) % listaComentarios.value.length
+}
+
 /* ─── 1. FOTOS DO CARROSEL ─── */
 const fotosEventos = ref([
   {
@@ -84,7 +96,7 @@ const listaComentarios = ref([
           </div>
         </div>
 
-        <!-- Botões de Navegação -->
+        <!-- Botões de Navegação para fotos-->
         <button class="nav-btn prev-btn" @click="fotoAnterior">❮</button>
         <button class="nav-btn next-btn" @click="proxFoto">❯</button>
 
@@ -100,27 +112,44 @@ const listaComentarios = ref([
         </div>
       </div>
 
-      <!-- ─── GRELHA DE COMENTÁRIOS ─── -->
-      <div class="comentarios-grid">
-        <div 
-          v-for="(comentario, index) in listaComentarios" 
-          :key="index"
-          class="comentario-card"
-        >
-          <div class="card-stars">{{ comentario.estrelas }}</div>
-          <p class="card-quote">"{{ comentario.texto }}"</p>
-          <div class="card-author">
-            <strong>{{ comentario.nome }}</strong>
-            <span>{{ comentario.evento }}</span>
+
+      <!Carrosel de comentarios!>
+      <div class="comentarios-wrapper">
+        <div class="review-cards">
+          <div class="card-stars">
+            {{ listaComentarios[currentComentario].estrelas }}
+          </div>
+          <p class="review-quote">
+            "{{ listaComentarios[currentComentario].texto }}"
+          </p>
+          <div class="review-author">
+            <strong>{{ listaComentarios[currentComentario].nome }}</strong>
+            <span>{{ listaComentarios[currentComentario].evento }}</span>
+          </div>
+          </div>
+        
+
+      <!-- Botões de Navegação para comentarios-->
+          <button class="nav-btn prev-btn" @click="comentarioAnterior">❮</button>
+          <button class="nav-btn next-btn" @click="proxComentario">❯</button>
+
+        <!-- Indicadores (Pontinhos) -->
+          <div class="carousel-dots">
+            <span 
+              v-for="(comentario, index) in listaComentarios" 
+              :key="index"
+              class="dot"
+              :class="{ 'active': currentComentario === index }"
+              @click="currentComentario = index"
+            ></span>
           </div>
         </div>
       </div>
-
-    </div>
   </section>
 </template>
 
 <style scoped>
+/* ─── SECÇÃO PRINCIPAL ─── */
 .testemunhos-section {
   background-color: #faf6ff; /* Fundo lilás suave */
   padding: 140px 24px 100px 24px; /* Padding extra no topo para a onda */
@@ -144,7 +173,7 @@ const listaComentarios = ref([
   display: block;
 }
 
-/* ─── RESTO DO DESIGN ─── */
+/* ─── CONTAINER GERAL ─── */
 .testemunhos-container {
   max-width: 1000px;
   margin: 0 auto;
@@ -152,6 +181,7 @@ const listaComentarios = ref([
   z-index: 7;
 }
 
+/* ─── CABEÇALHO ─── */
 .testemunhos-header {
   text-align: center;
   margin-bottom: 50px;
@@ -182,7 +212,7 @@ const listaComentarios = ref([
   color: #7f8c8d;
 }
 
-/* CARROSEL */
+/* ─── 1. CARROSEL DE FOTOS ─── */
 .carousel-wrapper {
   position: relative;
   max-width: 800px;
@@ -218,12 +248,64 @@ const listaComentarios = ref([
   font-size: 1.1rem;
 }
 
+/* ─── 2. CARROSEL DE COMENTÁRIOS (CAIXA PRINCIPAL) ─── */
+.comentarios-wrapper {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 50px 80px 60px 80px; /* Padding extra nos lados (80px) para afastar do texto! */
+  background: #ffffff;
+  border-radius: 28px;
+  box-shadow: 0 20px 40px rgba(153, 126, 189, 0.12);
+  border: 1px solid rgba(168, 127, 255, 0.1);
+  text-align: center; /* Centraliza todo o texto do comentário */
+}
+
+.review-cards {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-stars {
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+}
+
+.review-quote {
+  font-size: 1.1rem;
+  color: #2c3e50;
+  line-height: 1.6;
+  font-style: italic;
+  margin-bottom: 24px;
+}
+
+.review-author {
+  margin-top: 10px;
+}
+
+.review-author strong {
+  display: block; /* Garante que o nome fica numa linha própria */
+  color: #a87fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.review-author span {
+  display: block; /* Garante que o acontecimento fica na linha de baixo */
+  font-size: 0.9rem;
+  color: #7f8c8d;
+}
+
+/* ─── BOTÕES DE NAVEGAÇÃO (SETAS) ─── */
 .nav-btn {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.85);
-  border: none;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(168, 127, 255, 0.2);
   width: 46px;
   height: 46px;
   border-radius: 50%;
@@ -234,23 +316,25 @@ const listaComentarios = ref([
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   z-index: 10;
 }
 
 .nav-btn:hover {
-  background: #ffffff;
-  color: #a87fff;
+  background: #a87fff;
+  color: #ffffff;
   transform: translateY(-50%) scale(1.1);
 }
 
 .prev-btn { left: 20px; }
 .next-btn { right: 20px; }
 
+/* ─── PONTINHOS (INDICADORES) ─── */
 .carousel-dots {
   position: absolute;
   bottom: 20px;
-  right: 30px;
+  left: 50%;
+  transform: translateX(-50%); /* Centraliza os pontinhos no fundo da caixa */
   display: flex;
   gap: 8px;
   z-index: 10;
@@ -260,7 +344,7 @@ const listaComentarios = ref([
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(168, 127, 255, 0.3);
   cursor: pointer;
   transition: all 0.3s ease;
 }
@@ -271,52 +355,13 @@ const listaComentarios = ref([
   border-radius: 10px;
 }
 
-/* GRELHA COMENTÁRIOS */
-.comentarios-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 24px;
-}
-
-.comentario-card {
-  background: #ffffff;
-  padding: 32px;
-  border-radius: 20px;
-  box-shadow: 0 10px 30px rgba(153, 126, 189, 0.05);
-  border: 1px solid rgba(168, 127, 255, 0.08);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.card-stars {
-  font-size: 1.1rem;
-  margin-bottom: 14px;
-}
-
-.card-quote {
-  font-size: 1rem;
-  color: #2c3e50;
-  line-height: 1.6;
-  font-style: italic;
-  margin-bottom: 20px;
-}
-
-.card-author strong {
-  display: block;
-  color: #a87fff;
-  font-size: 1.05rem;
-}
-
-.card-author span {
-  font-size: 0.85rem;
-  color: #7f8c8d;
-}
-
+/* ─── ADAPTAÇÃO PARA TELEMÓVEL ─── */
 @media (max-width: 768px) {
   .carousel-display { height: 280px; }
   .testemunhos-title { font-size: 2.2rem; }
   .wave-top-testemunhos svg { height: 50px; }
+  .comentarios-wrapper { padding: 40px 50px 60px 50px; }
+  .prev-btn { left: 10px; }
+  .next-btn { right: 10px; }
 }
-
 </style>
