@@ -1,50 +1,89 @@
+<script setup>
+/* Componente Sobre Nós - Pó de Fada */
+</script>
+
 <template>
-  <!-- Toda a secção tem o id "sobre" para que os links da Navbar saibam onde rolar a página -->
   <section id="sobre" class="sobre-section">
     <div class="sobre-container">
       
-      <!-- 1. COLUNA DA ESQUERDA: A FOTO COM DETALHE 3D -->
+      <!-- 1. COLUNA DA ESQUERDA: FOTO COM DETALHE 3D -->
       <div class="sobre-image-side">
         <div class="image-wrapper">
-          <!-- Esta div vazia é o retângulo lilás que fica desalinhado atrás da foto -->
           <div class="decor-card"></div>
-          <!-- A foto principal (podes mudar o link para uma foto tua mais tarde) -->
-          <img src="https://images.unsplash.com/photo-1516627145497-ae6968895b74?w=600" alt="Momentos mágicos Pó de Fada" class="sobre-img">
+          <img 
+            src="\galeria\sobre\Sobre.jpg" 
+            alt="Momentos mágicos Pó de Fada" 
+            class="sobre-img"
+          >
         </div>
       </div>
 
-      <!-- 2. COLUNA DA DIREITA: OS TEXTOS E CRITÉRIOS -->
+      <!-- 2. COLUNA DA DIREITA: TEXTO E VALORES -->
       <div class="sobre-content-side">
-        <!-- Pequena etiqueta roxa de introdução -->
         <span class="sobre-badge">A Nossa História</span>
         
-        <h2 class="sobre-title">Criamos memórias que duram para sempre</h2>
+        <h2 class="sobre-title">Criamos memórias que duram para sempre!</h2>
         
         <p class="sobre-text">
-          A <strong>Pó de Fada</strong> nasceu do desejo de transformar festas infantis em verdadeiras viagens ao mundo da fantasia. Acreditamos que cada criança merece viver um dia mágico, onde a imaginação não tem limites e o sorriso é o único guia.
-        </p>
-        
-        <p class="sobre-text">
-          Com uma equipa apaixonada e experiente, levamos até ao teu evento atividades dinâmicas, pinturas faciais profissionais, modelagem de balões e oficinas criativas que encantam miúdos e graúdos.
+          Fé, confiança e… <strong>Pó de Fada!</strong>
         </p>
 
-        <!-- A grelha com os 3 blocos de valores da marca -->
+        <p class="sobre-text">
+          Reza a lenda que somos um reino escondido entre o mundo real e a fantasia. Um lugar onde os sonhos encontram espaço para crescer, onde os sorrisos abrem portas a novas aventuras e onde cada história é criada à imagem de quem a vive. Todas as crianças são únicas e merecem experiências pensadas para refletir a sua personalidade, os seus sonhos e a sua própria magia.
+        </p>
+        
+        <p class="sobre-text">
+          No nosso reino, as personagens ganham vida, as brincadeiras transformam-se em verdadeiros momentos de descoberta, e os instantes vividos tornam-se memórias que serão relembradas para sempre.
+        </p>
+
+        <p class="sobre-text">
+          A próxima história mágica pode ser a vossa… <strong>vamos escrevê-la juntos?</strong>
+        </p>
+
+        <!-- A GRELHA DOS VALORES DA MARCA -->
         <div class="valores-grid">
-          <!-- Bloco 1 -->
+          
+          <!-- Bloco 1: Detalhes -->
           <div class="valor-card">
-            <span class="valor-icon"></span>
-            <h3>Criatividade</h3>
+            <div class="valor-icon-wrapper">
+              <svg class="valor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>
+                <path d="M5 3v4"/>
+                <path d="M19 17v4"/>
+                <path d="M3 5h4"/>
+                <path d="M17 19h4"/>
+              </svg>
+            </div>
+            <h3>Detalhes</h3>
+            <p class="valor-desc">Não há fórmulas iguais para todos</p>
           </div>
-          <!-- Bloco 2 -->
+
+          <!-- Bloco 2: Imaginação -->
           <div class="valor-card">
-            <span class="valor-icon"></span>
-            <h3>Segurança</h3>
+            <div class="valor-icon-wrapper">
+              <svg class="valor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 9a6 6 0 1 1 12 0c0 4.97-2.686 9-6 9s-6-4.03-6-9Z"/>
+                <path d="M12 18v4"/>
+                <path d="M10 22h4"/>
+              </svg>
+            </div>
+            <h3>Imaginação</h3>
+            <p class="valor-desc">A brincar também se aprende</p>
           </div>
-          <!-- Bloco 3 -->
+
+          <!-- Bloco 3: Histórias -->
           <div class="valor-card">
-            <span class="valor-icon"></span>
-            <h3>Dedicação</h3>
+            <div class="valor-icon-wrapper">
+              <svg class="valor-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                <path d="M12 6v7"/>
+                <path d="M9 9h6"/>
+              </svg>
+            </div>
+            <h3>Histórias</h3>
+            <p class="valor-desc">A magia de hoje são as recordações de amanhã</p>
           </div>
+
         </div>
       </div>
 
@@ -53,24 +92,23 @@
 </template>
 
 <style scoped>
-/* O fundo é branco total (#ffffff) para a onda do Hero desaparecer aqui dentro sem emendas */
+/* ─── ESTRUTURA PRINCIPAL ─── */
 .sobre-section {
   background-color: #ffffff; 
   padding: 100px 24px;
   position: relative;
 }
 
-/* O container limita a largura a 1200px para o texto não ficar espalhado nos monitores gigantes */
 .sobre-container {
   max-width: 1200px;
   margin: 0 auto;
   display: flex;
-  align-items: center; /* Alinha o meio da foto com o meio do texto */
+  align-items: center;
   justify-content: space-between;
-  gap: 80px; /* Espaço generoso de separação entre as duas colunas */
+  gap: 80px;
 }
 
-/* CONTROLOS DA FOTO (ESQUERDA) */
+/* ─── COLUNA DA FOTO (ESQUERDA) ─── */
 .sobre-image-side {
   flex: 1;
   display: flex;
@@ -78,43 +116,42 @@
 }
 
 .image-wrapper {
-  position: relative; /* Base de suporte para conseguirmos mover o fundo lilás */
+  position: relative;
   width: 100%;
   max-width: 400px;
 }
 
-/* O truque do efeito 3D: criamos um bloco lilás e empurramo-lo para a esquerda e para baixo */
 .decor-card {
   position: absolute;
   top: 25px;
   left: -25px;
   width: 100%;
   height: 100%;
-  background-color: #f3e8ff; /* Tom lilás pastel muito suave */
+  background-color: #f3e8ff;
   border-radius: 24px;
-  z-index: 1; /* Fica na camada de trás */
+  z-index: 1;
 }
 
 .sobre-img {
   position: relative;
-  z-index: 2; /* Fica na camada da frente, tapando o decor-card */
+  z-index: 2;
   width: 100%;
   height: 460px;
-  object-fit: cover; /* Garante que a imagem não fica distorcida ou esmagada */
+  object-fit: cover;
   border-radius: 24px;
-  box-shadow: 0 15px 35px rgba(153, 126, 189, 0.15); /* Sombra leve para dar peso */
+  box-shadow: 0 15px 35px rgba(153, 126, 189, 0.15);
 }
 
-/* CONTROLOS DO TEXTO (DIREITA) */
+/* ─── COLUNA DO TEXTO (DIREITA) ─── */
 .sobre-content-side {
-  flex: 1.2; /* Dá ligeiramente mais espaço à coluna de texto do que à da imagem */
+  flex: 1.2;
   text-align: left;
 }
 
 .sobre-badge {
   display: inline-block;
   background-color: #f3e8ff;
-  color: #a87fff; /* Texto roxo da tua identidade */
+  color: #a87fff;
   padding: 6px 16px;
   border-radius: 30px;
   font-size: 0.85rem;
@@ -135,57 +172,118 @@
 
 .sobre-text {
   font-size: 1.1rem;
-  color: #606f7b; /* Um cinzento escuro, muito mais confortável para ler do que o preto puro */
-  line-height: 1.7; /* Espaçamento entre linhas para o texto respirar */
+  color: #606f7b;
+  line-height: 1.7;
   margin-bottom: 20px;
 }
 
-/* OS VALORES (CARDS PEQUENOS) */
+/* ─── GRELHA DOS CARTÕES DE VALORES ─── */
 .valores-grid {
   display: flex;
   gap: 16px;
   margin-top: 36px;
+  height: 175px; 
 }
 
 .valor-card {
   flex: 1;
-  background-color: #faf6ff; /* Fundo ligeiramente lilás */
+  position: relative;
+  background-color: #faf6ff;
   padding: 20px 12px;
-  border-radius: 16px;
+  border-radius: 20px;
   text-align: center;
-  border: 1px solid rgba(168, 127, 255, 0.08);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(168, 127, 255, 0.1);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), 
+              background-color 0.3s ease, 
+              box-shadow 0.3s ease;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Alinha os itens a partir do topo dentro da altura fixa */
+  justify-content: flex-start; 
+  padding-top: 24px;
 }
 
-/* Quando o utilizador passa o rato por cima de um valor, ele sobe suavemente */
-.valor-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 10px 20px rgba(168, 127, 255, 0.08);
+/* ÍCONES SVG */
+.valor-icon-wrapper {
+  width: 46px;
+  height: 46px;
+  background-color: #f3e8ff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  margin-bottom: 8px;
 }
 
-.valor-icon {
-  font-size: 1.8rem;
-  display: inline-block;
-  margin-bottom: 6px;
+.valor-svg {
+  width: 22px;
+  height: 22px;
+  color: #a87fff;
+  transition: all 0.3s ease;
 }
 
 .valor-card h3 {
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   color: #2c3e50;
-  font-weight: 700;
+  font-weight: 800;
   margin: 0;
 }
 
-/* ─── RESPONSIVIDADE (ADAPTAÇÃO PARA TELEMÓVEL) ─── */
+/* FRASE (EM POSIÇÃO ABSOLUTA - Zero impacto no tamanho do layout!) */
+.valor-desc {
+  position: absolute;
+  bottom: 16px;
+  left: 10px;
+  right: 10px;
+  font-size: 0.8rem;
+  color: #a87fff;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
+  
+  /* Escondido sem ocupar espaço */
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+/* ─── EFEITO DE HOVER ─── */
+.valor-card:hover {
+  /* Cresce para CIMA sem alterar a altura do pai (a onda fica parada) */
+  transform: translateY(-8px);
+  background-color: #ffffff;
+  box-shadow: 0 15px 30px rgba(168, 127, 255, 0.22);
+  border-color: rgba(168, 127, 255, 0.35);
+}
+
+.valor-card:hover .valor-icon-wrapper {
+  background-color: #a87fff;
+  transform: scale(1.05);
+}
+
+.valor-card:hover .valor-svg {
+  color: #ffffff;
+}
+
+.valor-card:hover .valor-desc {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── RESPONSIVIDADE ─── */
 @media (max-width: 992px) {
   .sobre-container {
-    flex-direction: column; /* Em ecrãs pequenos, mete a foto em cima e o texto por baixo */
+    flex-direction: column;
     gap: 50px;
     padding: 0 12px;
   }
 
   .sobre-content-side {
-    text-align: center; /* Centraliza os textos no telemóvel */
+    text-align: center;
   }
 
   .sobre-title {
@@ -193,7 +291,7 @@
   }
 
   .image-wrapper {
-    max-width: 320px; /* Encolhe um pouco a foto para caber em qualquer telemóvel */
+    max-width: 320px;
   }
 
   .sobre-img {
@@ -201,7 +299,12 @@
   }
 
   .valores-grid {
-    flex-wrap: wrap; /* Se os 3 cartões não couberem lado a lado no telemóvel, eles saltam de linha automaticamente */
+    height: auto;
+    flex-wrap: wrap;
+  }
+
+  .valor-card {
+    padding-bottom: 50px;
   }
 }
 </style>

@@ -9,7 +9,7 @@
         <span class="hero-badge animate-fade-down"> Animação Infantil & Eventos</span>
         
         <h1 class="hero-title animate-fade-up">
-          Onde as <span class="highlight-text">histórias</span> ganham vida
+          Onde as <span class="highlight-text">histórias</span> ganham vida ✦
         </h1>
         
         <p class="hero-subtitle animate-fade-up-delay">
@@ -40,7 +40,7 @@
 <style scoped>
 .hero-full-section {
   position: relative;
-  min-height: 85vh;
+  min-height: 95vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -54,9 +54,9 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=1600');
+  background-image: url('\public\galeria\hero\Capa.jpg');
   background-size: cover;
-  background-position: center;
+  background-position: top center;
   z-index: 1;
   filter: saturate(1.2);
 }

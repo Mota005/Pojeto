@@ -24,6 +24,7 @@ const enviarFormulario = () => {
 
 <template>
   <section id="contacto" class="contacto-section">
+    <!-- ONDA NO TOPO -->
     <div class="wave-top-contacto">
       <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
         <path d="M0,32L60,42.7C120,53,240,75,360,80C480,85,600,75,720,64C840,53,960,43,1080,48C1200,53,1320,75,1380,85.3L1440,96L1440,120L1380,120C1320,120,1200,120,1080,120C960,120,840,120,720,120C600,120,480,120,360,120C240,120,120,120,60,120L0,120Z" fill="#ffffff"/>
@@ -31,48 +32,72 @@ const enviarFormulario = () => {
     </div>
 
     <div class="contacto-container">
+      <!-- Cabeçalho -->
       <div class="contacto-header">
         <span class="contacto-badge">Fala Connosco</span>
-        <h2 class="contacto-title animate-fade-up">Entra em Contacto</h2>
-        <p class="contacto-subtitle animate-fade-up-delay">Envia-nos uma mensagem e responderemos o mais breve possível</p>
+        <h2 class="contacto-title">Entra em Contacto</h2>
+        <p class="contacto-subtitle">Cada história começa com uma ideia. Deixa-nos a tua mensagem e descobre como podemos transformar o teu momento numa experiência única.</p>
       </div>
 
       <div class="contacto-grid">
+        <!-- Cartão da Esquerda (Informações de Contacto) -->
         <div class="info-card">
-          <h3>Contactos Diretos</h3>
-          <p class="info-desc">Estamos disponíveis para esclarecer qualquer dúvida, pedir orçamentos ou agendar a tua festa.</p>
+          <div>
+            <h3>Vamos criar magia juntos!</h3>
+            <p class="info-desc">Estamos disponíveis para esclarecer qualquer dúvida, enviar orçamentos ou agendar a tua festa.</p>
 
-          <div class="info-list">
-            <div class="info-item">
-              <span class="item-icon"></span>
-              <div>
-                <strong>Zona de Atuação</strong>
-                <p>Porto e Arredores (Deslocações sob consulta)</p>
+            <div class="info-list">
+              <!-- Item 1: Zona de Atuação -->
+              <div class="info-item">
+                <div class="item-icon">
+                  <svg class="info-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Zona de Atuação</strong>
+                  <p>O nosso Reino fica no Norte, mas vamos até onde a magia nos chamar! <br><small>(Deslocações sob consulta)</small></p>
+                </div>
               </div>
-            </div>
 
-            <div class="info-item">
-              <span class="item-icon"></span>
-              <div>
-                <strong>Email</strong>
-                <p>geral@podefada.pt</p>
+              <!-- Item 2: Email -->
+              <div class="info-item">
+                <div class="item-icon">
+                  <svg class="info-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2"/>
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Email</strong>
+                  <p><a href="mailto:contacto.pfada@gmail.com" class="info-link">contacto.pfada@gmail.com</a></p>
+                </div>
               </div>
-            </div>
 
-            <div class="info-item">
-              <span class="item-icon"></span>
-              <div>
-                <strong>Instagram</strong>
-                <p>@podefada.animacao</p>
+              <!-- Item 3: Instagram -->
+              <div class="info-item">
+                <div class="item-icon">
+                  <svg class="info-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                  </svg>
+                </div>
+                <div>
+                  <strong>Instagram</strong>
+                  <p><a href="https://instagram.com/podefadanimacao" target="_blank" rel="noopener" class="info-link">@podefadanimacao</a></p>
+                </div>
               </div>
             </div>
           </div>
 
           <div class="info-social-box">
-            <p>Acompanha o nosso dia a dia e bastidores das festas! </p>
+            <p>Acompanha o nosso dia a dia e os bastidores das festas!</p>
           </div>
         </div>
 
+        <!-- Cartão da Direita (Formulário) -->
         <div class="form-card">
           <form @submit.prevent="enviarFormulario" class="fada-form">
             <div class="form-group">
@@ -100,7 +125,7 @@ const enviarFormulario = () => {
               <textarea id="mensagem" v-model="form.mensagem" rows="4" placeholder="Escreve aqui a tua mensagem..." required></textarea>
             </div>
 
-            <button type="submit" class="btn-submit">Enviar Mensagem </button>
+            <button type="submit" class="btn-submit">Enviar Mensagem</button>
 
             <transition name="fade">
               <div v-if="enviado" class="success-msg">
@@ -170,6 +195,8 @@ const enviarFormulario = () => {
 .contacto-subtitle {
   font-size: 1.1rem;
   color: #7f8c8d;
+  max-width: 700px;
+  margin: 0 auto;
 }
 
 .contacto-grid {
@@ -178,6 +205,7 @@ const enviarFormulario = () => {
   gap: 40px;
 }
 
+/* CARTÃO DE INFORMAÇÕES (ESQUERDA) */
 .info-card {
   background: #faf6ff;
   padding: 40px;
@@ -213,28 +241,54 @@ const enviarFormulario = () => {
   gap: 16px;
 }
 
+/* ESTILOS DOS ÍCONES VETORIAIS (SVG) */
 .item-icon {
-  font-size: 1.4rem;
   background: #ffffff;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: 0 4px 12px rgba(168, 127, 255, 0.15);
+  flex-shrink: 0;
+}
+
+.info-svg {
+  width: 22px;
+  height: 22px;
+  color: #a87fff;
 }
 
 .info-item strong {
   display: block;
   color: #2c3e50;
   font-size: 0.95rem;
+  font-weight: 700;
 }
 
 .info-item p {
   color: #606f7b;
   font-size: 0.9rem;
   margin: 2px 0 0 0;
+  line-height: 1.4;
+}
+
+.info-item small {
+  color: #95a5a6;
+  font-size: 0.8rem;
+}
+
+.info-link {
+  color: #a87fff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.info-link:hover {
+  text-decoration: underline;
+  color: #8a53ff;
 }
 
 .info-social-box {
@@ -246,6 +300,7 @@ const enviarFormulario = () => {
   font-weight: 600;
 }
 
+/* CARTÃO DO FORMULÁRIO (DIREITA) */
 .form-card {
   background: #ffffff;
   padding: 40px;
@@ -328,8 +383,10 @@ const enviarFormulario = () => {
   text-align: center;
 }
 
+/* RESPONSIVIDADE */
 @media (max-width: 768px) {
   .contacto-grid { grid-template-columns: 1fr; }
   .contacto-title { font-size: 2.2rem; }
+  .info-card, .form-card { padding: 30px 20px; }
 }
 </style>

@@ -12,12 +12,12 @@
           </linearGradient>
         </defs>
       </svg>
-      <span class="popover-text">Pedir Magia no WhatsApp</span>
+      <span class="popover-text">O portal mais rápido é este!</span>
     </div>
 
     <!-- BOTÃO ORBE DE CRISTAL -->
     <a 
-      href="https://wa.me/351912345678?text=Olá!%20Quero%20levar%20a%20magia%20da%20Pó%20de%20Fada%20à%20minha%20festa!" 
+      href="https://wa.me/351964183356?text=Olá!%20Quero%20levar%20a%20magia%20da%20Pó%20de%20Fada%20à%20minha%20festa!" 
       target="_blank" 
       rel="noopener noreferrer"
       class="crystal-orb-btn"

@@ -1,31 +1,19 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 
-/* ─── 1. Comentarios DO CARROSEL ─── */
-const currentComentario = ref(0)
-
-/* Funções para avançar e recuar nos comentários */
-const proxComentario = () => {
-  currentComentario.value = (currentComentario.value + 1) % listaComentarios.value.length
-}
-
-const comentarioAnterior = () => {
-  currentComentario.value = (currentComentario.value - 1 + listaComentarios.value.length) % listaComentarios.value.length
-}
-
 /* ─── 1. FOTOS DO CARROSEL ─── */
 const fotosEventos = ref([
   {
-    url: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800',
-    legenda: 'legenda'
+    url: '/galeria/testemunhos/Atelie_Infantil.jpg',
+    legenda: 'Momentos mágicos em festas de aniversário'
   },
   {
-    url: 'https://images.unsplash.com/photo-1513151233558-d860c5398176?w=800',
-    legenda: 'legenda'
+    url: '/galeria/testemunhos/Banhos_Velhos_2025.jpg',
+    legenda: 'Animação e personagens vivas'
   },
   {
-    url: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=800',
-    legenda: 'legenda'
+    url: '/galeria/testemunhos/Comiccon_2025.jpg',
+    legenda: 'Oficinas e gargalhadas inesquecíveis'
   }
 ])
 
@@ -48,29 +36,53 @@ onUnmounted(() => {
 })
 
 /* ─── 2. COMENTÁRIOS / AVALIAÇÕES ─── */
+const currentComentario = ref(0)
+
 const listaComentarios = ref([
   {
-    nome: 'nome',
-    evento: 'acontecimento',
+    nome: 'Papás da Emma',
+    evento: 'Aniversário',
     estrelas: '⭐⭐⭐⭐⭐',
-    texto: 'texto'
+    texto: `Obrigada @podefadanimacao. Não podíamos ter escolhido melhor, para este dia tão especial! 🧚🏻‍♀️
+
+Quando pensamos em tornar este aniversário da Emma num momento de entrega das chupetas, nunca pensamos ser possível, nem que pudesse ser tão mas tão mágico e lindo!
+
+Obrigada novamente pela magia que trouxeste à festa, e acima de tudo, à nossa Emma ✨`
   },
-   {
-    nome: 'nome',
-    evento: 'acontecimento',
+  {
+    nome: 'Papás da Lea',
+    evento: 'Aniversário',
     estrelas: '⭐⭐⭐⭐⭐',
-    texto: 'texto'
+    texto: `Boa tarde querida Pó de Fada. Deixamos passar umas horas para resfriar os sentimentos de plenitude, mas o que é certo é que esse sentimento não desvanece, toda a colaboração e esforço foi incansável e conseguiram criar memórias maravilhosas e eternas nos corações de todos os meninos convidados em especial da nossa Lea... Sem dúvida alguma fizemos a melhor escolha para contar convosco neste dia tão especial❤️
+
+Estamos gratos a vocês desde aqui até à Terra do Nunca ida e volta!`
+  },
+  {
+    nome: 'Papás da Beatriz',
+    evento: 'Aniversário',
+    estrelas: '⭐⭐⭐⭐⭐',
+    texto: `Desde já agradecer a ti pelo cuidado, pelo carinho e pela magia que trouxeste ao aniversário da Beatriz. Foi uma tarde de muita animação e não houve um único momento que não fosse memorável. Obrigado pela ajuda com o momento de desapego da chupeta, foi um dos pontos mais importantes e que está, para já, a correr muito bem. 
+
+Estamos já a pensar na próxima festa e claro que já temos uma animação mais que preferida. Acabamos o day com o coração cheio e como a Bea diz "fui muito feliz na minha festa com a Elsa"! 🩵❄️`
   }
 ])
+
+const proxComentario = () => {
+  currentComentario.value = (currentComentario.value + 1) % listaComentarios.value.length
+}
+
+const comentarioAnterior = () => {
+  currentComentario.value = (currentComentario.value - 1 + listaComentarios.value.length) % listaComentarios.value.length
+}
 </script>
 
 <template>
   <section id="testemunhos" class="testemunhos-section">
     
-    <!-- ─── ONDA NO TOPO (Encaixa no fundo branco das Dúvidas) ─── -->
+    <!-- ─── ONDA NO TOPO ─── -->
     <div class="wave-top-testemunhos">
       <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-        <path d="M0,0L60,10.7C120,21,240,43,360,48C480,53,600,43,720,37.3C840,32,960,32,1080,42.7C1200,53,1320,75,1380,85.3L1440,96L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,840,0,720,0C600,0,480,0,360,0C240,0,120,0,60,0L0,0Z" fill="#ffffff"/>
+        <path d="M0,0L60,10.7C120,21,240,43,360,48C480,53,600,43,720,37.3C840,32,960,32,1080,42.7C1200,53,1320,75,1380,85.3L1440,96L1440,0L1380,0C1320,0,1200,0,1080,0C960,0,480,0,360,0C240,0,120,0,60,0L0,0Z" fill="#ffffff"/>
       </svg>
     </div>
 
@@ -79,8 +91,18 @@ const listaComentarios = ref([
       <!-- Cabeçalho -->
       <div class="testemunhos-header">
         <span class="testemunhos-badge">Galeria & Feedback</span>
-        <h2 class="testemunhos-title">Momentos Que Marcam</h2>
-        <p class="testemunhos-subtitle">Espreita a magia dos nossos eventos passados</p>
+        
+        <h2 class="testemunhos-title">
+          Um pedacinho das nossas Histórias
+          <svg class="titulo-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+            <path d="m12 8 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>
+          </svg>
+        </h2>
+        
+        <p class="testemunhos-subtitle">
+          Por trás de cada fotografia existe uma história, crianças felizes e momentos pensados e executados com amor. Descubra algumas das aventuras que já fizeram parte do nosso mundo mágico ✨
+        </p>
       </div>
 
       <!-- ─── CARROSEL DE FOTOS ─── -->
@@ -96,11 +118,9 @@ const listaComentarios = ref([
           </div>
         </div>
 
-        <!-- Botões de Navegação para fotos-->
         <button class="nav-btn prev-btn" @click="fotoAnterior">❮</button>
         <button class="nav-btn next-btn" @click="proxFoto">❯</button>
 
-        <!-- Indicadores (Pontinhos) -->
         <div class="carousel-dots">
           <span 
             v-for="(foto, index) in fotosEventos" 
@@ -112,8 +132,7 @@ const listaComentarios = ref([
         </div>
       </div>
 
-
-      <!Carrosel de comentarios!>
+      <!-- ─── CARROSEL DE COMENTÁRIOS ─── -->
       <div class="comentarios-wrapper">
         <div class="review-cards">
           <div class="card-stars">
@@ -126,33 +145,31 @@ const listaComentarios = ref([
             <strong>{{ listaComentarios[currentComentario].nome }}</strong>
             <span>{{ listaComentarios[currentComentario].evento }}</span>
           </div>
-          </div>
-        
+        </div>
 
-      <!-- Botões de Navegação para comentarios-->
-          <button class="nav-btn prev-btn" @click="comentarioAnterior">❮</button>
-          <button class="nav-btn next-btn" @click="proxComentario">❯</button>
+        <button class="nav-btn prev-btn" @click="comentarioAnterior">❮</button>
+        <button class="nav-btn next-btn" @click="proxComentario">❯</button>
 
-        <!-- Indicadores (Pontinhos) -->
-          <div class="carousel-dots">
-            <span 
-              v-for="(comentario, index) in listaComentarios" 
-              :key="index"
-              class="dot"
-              :class="{ 'active': currentComentario === index }"
-              @click="currentComentario = index"
-            ></span>
-          </div>
+        <div class="carousel-dots">
+          <span 
+            v-for="(comentario, index) in listaComentarios" 
+            :key="index"
+            class="dot"
+            :class="{ 'active': currentComentario === index }"
+            @click="currentComentario = index"
+          ></span>
         </div>
       </div>
+
+    </div>
   </section>
 </template>
 
 <style scoped>
 /* ─── SECÇÃO PRINCIPAL ─── */
 .testemunhos-section {
-  background-color: #faf6ff; /* Fundo lilás suave */
-  padding: 140px 24px 100px 24px; /* Padding extra no topo para a onda */
+  background-color: #faf6ff;
+  padding: 140px 24px 100px 24px;
   position: relative;
   z-index: 5;
 }
@@ -205,11 +222,25 @@ const listaComentarios = ref([
   color: #2c3e50;
   font-weight: 800;
   margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Estilo do novo ícone do título */
+.titulo-icon-svg {
+  width: 34px;
+  height: 34px;
+  color: #a87fff;
+  flex-shrink: 0;
 }
 
 .testemunhos-subtitle {
   font-size: 1.1rem;
   color: #7f8c8d;
+  max-width: 800px;
+  margin: 0 auto;
 }
 
 /* ─── 1. CARROSEL DE FOTOS ─── */
@@ -248,17 +279,16 @@ const listaComentarios = ref([
   font-size: 1.1rem;
 }
 
-/* ─── 2. CARROSEL DE COMENTÁRIOS (CAIXA PRINCIPAL) ─── */
+/* ─── 2. CARROSEL DE COMENTÁRIOS ─── */
 .comentarios-wrapper {
   position: relative;
   max-width: 800px;
   margin: 0 auto;
-  padding: 50px 80px 60px 80px; /* Padding extra nos lados (80px) para afastar do texto! */
+  padding: 50px 80px 60px 80px;
   background: #ffffff;
   border-radius: 28px;
   box-shadow: 0 20px 40px rgba(153, 126, 189, 0.12);
   border: 1px solid rgba(168, 127, 255, 0.1);
-  text-align: center; /* Centraliza todo o texto do comentário */
 }
 
 .review-cards {
@@ -266,27 +296,34 @@ const listaComentarios = ref([
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  width: 100%;
 }
 
 .card-stars {
   font-size: 1.3rem;
   margin-bottom: 16px;
+  text-align: center;
 }
 
 .review-quote {
-  font-size: 1.1rem;
+  width: 100%;
+  font-size: 1.05rem;
   color: #2c3e50;
-  line-height: 1.6;
+  line-height: 1.7;
   font-style: italic;
   margin-bottom: 24px;
+  white-space: pre-line;
+  text-align: left;
 }
 
 .review-author {
   margin-top: 10px;
+  text-align: center;
+  width: 100%;
 }
 
 .review-author strong {
-  display: block; /* Garante que o nome fica numa linha própria */
+  display: block;
   color: #a87fff;
   font-size: 1.1rem;
   font-weight: 700;
@@ -294,12 +331,12 @@ const listaComentarios = ref([
 }
 
 .review-author span {
-  display: block; /* Garante que o acontecimento fica na linha de baixo */
+  display: block;
   font-size: 0.9rem;
   color: #7f8c8d;
 }
 
-/* ─── BOTÕES DE NAVEGAÇÃO (SETAS) ─── */
+/* ─── BOTÕES DE NAVEGAÇÃO ─── */
 .nav-btn {
   position: absolute;
   top: 50%;
@@ -334,7 +371,7 @@ const listaComentarios = ref([
   position: absolute;
   bottom: 20px;
   left: 50%;
-  transform: translateX(-50%); /* Centraliza os pontinhos no fundo da caixa */
+  transform: translateX(-50%);
   display: flex;
   gap: 8px;
   z-index: 10;
@@ -355,12 +392,13 @@ const listaComentarios = ref([
   border-radius: 10px;
 }
 
-/* ─── ADAPTAÇÃO PARA TELEMÓVEL ─── */
+/* ─── RESPONSIVIDADE ─── */
 @media (max-width: 768px) {
   .carousel-display { height: 280px; }
-  .testemunhos-title { font-size: 2.2rem; }
+  .testemunhos-title { font-size: 2rem; flex-wrap: wrap; }
+  .titulo-icon-svg { width: 28px; height: 28px; }
   .wave-top-testemunhos svg { height: 50px; }
-  .comentarios-wrapper { padding: 40px 50px 60px 50px; }
+  .comentarios-wrapper { padding: 40px 40px 60px 40px; }
   .prev-btn { left: 10px; }
   .next-btn { right: 10px; }
 }
