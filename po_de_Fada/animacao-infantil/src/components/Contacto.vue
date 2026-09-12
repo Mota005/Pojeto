@@ -44,7 +44,7 @@ const enviarFormulario = () => {
         <div class="info-card">
           <div>
             <h3>Vamos criar magia juntos!</h3>
-            <p class="info-desc">Estamos disponíveis para esclarecer qualquer dúvida, enviar orçamentos ou agendar a tua festa.</p>
+            <p class="info-desc">Ficou com alguma dúvida? Envie-nos uma mensagem, sem qualquer compromisso. As nossas fadas estarão prontas para ajudar! ✨🧚‍♀️</p>
 
             <div class="info-list">
               <!-- Item 1: Zona de Atuação -->

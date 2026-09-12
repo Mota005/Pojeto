@@ -5,15 +5,23 @@ import { ref, onMounted, onUnmounted } from 'vue'
 const fotosEventos = ref([
   {
     url: '/galeria/testemunhos/Atelie_Infantil.jpg',
-    legenda: 'Momentos mágicos em festas de aniversário'
+    legenda: 'Atividades lúdicas em eventos'
   },
   {
     url: '/galeria/testemunhos/Banhos_Velhos_2025.jpg',
-    legenda: 'Animação e personagens vivas'
+    legenda: 'Oficina Criativa inspirada na temática do Evento - Banhos Velhos, Guimarães'
+  },
+  {
+    url: '/galeria/testemunhos/Pessoas_momentos.jpg',
+    legenda: 'Fomos espalhar sorrisos e abraços à Gala dos Resistentes (IPO) ✨'
   },
   {
     url: '/galeria/testemunhos/Comiccon_2025.jpg',
-    legenda: 'Oficinas e gargalhadas inesquecíveis'
+    legenda: 'Personagens Vivos - ComiCon Kids, Guimarães e Pombal'
+  },
+  {
+    url: '/galeria/testemunhos/Gaia_ipo.jpg',
+    legenda: 'Fomos espalhar sorrisos e abraços à Gala dos Resistentes (IPO) ✨'
   }
 ])
 
@@ -272,11 +280,13 @@ const comentarioAnterior = () => {
   bottom: 0;
   left: 0;
   width: 100%;
-  padding: 20px 30px;
-  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(44, 62, 80, 0.8) 100%);
+  /* Aumentar o padding inferior de 20px para 45px */
+  padding: 24px 30px 45px 30px;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(44, 62, 80, 0.85) 100%);
   color: #ffffff;
   font-weight: 600;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
+  text-align: center; /* Garante que o texto fica equilibrado sobre os pontos */
 }
 
 /* ─── 2. CARROSEL DE COMENTÁRIOS ─── */

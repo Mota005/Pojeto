@@ -34,7 +34,7 @@ const setTab = (tab) => {
       <div class="servicos-content-top">
         <span class="servicos-badge">Formas de viver a nossa magia</span>
         <h2 class="servicos-title">Do nosso reino para a vossa história!</h2>       
-        <p class="servicos-instruction">Clica em cada experiência para descobrir todos os detalhes</p>
+        <p class="servicos-instruction">Clica em cada experiência para descobrir todos os detalhes:</p>
 
         <!-- ─── SEPARADORES (TABS) ─── -->
         <div class="tabs-wrapper">
@@ -70,7 +70,7 @@ const setTab = (tab) => {
           <div class="flip-card-inner">
             <div class="flip-card-front">
               <div class="card-img-wrapper">
-                <img src="\galeria\hero\Capa.jpg" alt="Magia do Despertar" class="card-img">
+                <img src="/galeria/servicos/Magia_despertar.jpg" alt="Magia do Despertar" class="card-img" style="transform: scale(1.5); object-position: 80% 50%;">
                 <div class="card-img-overlay"></div>
               </div>
               <div class="card-front-info">
@@ -103,7 +103,7 @@ const setTab = (tab) => {
           <div class="flip-card-inner">
             <div class="flip-card-front">
               <div class="card-img-wrapper">
-                <img src="\galeria\hero\Capa.jpg" alt="Magia da Aventura" class="card-img">
+                <img src="/galeria/servicos/Magia_aventura.jpg" alt="Magia da Aventura" class="card-img">
                 <div class="card-img-overlay"></div>
               </div>
               <div class="card-front-info">
@@ -136,7 +136,7 @@ const setTab = (tab) => {
           <div class="flip-card-inner">
             <div class="flip-card-front">
               <div class="card-img-wrapper">
-                <img src="\galeria\hero\Capa.jpg" alt="Magia Lendária" class="card-img">
+                <img src="/galeria/servicos/Magia_lendaria.jpg" alt="Magia Lendária" class="card-img" style="object-position: 50% 20%;">
                 <div class="card-img-overlay"></div>
               </div>
               <div class="card-front-info">
@@ -169,7 +169,7 @@ const setTab = (tab) => {
           <div class="flip-card-inner">
             <div class="flip-card-front">
               <div class="card-img-wrapper">
-                <img src="\galeria\hero\Capa.jpg" alt="Momentos com História" class="card-img">
+                <img src="/galeria/servicos/Momentos_historia.jpg" alt="Momentos com História" class="card-img" style="object-position: 50% 10%;">
                 <div class="card-img-overlay"></div>
               </div>
               <div class="card-front-info">
@@ -207,7 +207,7 @@ const setTab = (tab) => {
           <div class="flip-card-inner">
             <div class="flip-card-front">
               <div class="card-img-wrapper">
-                <img src="\galeria\hero\Capa.jpg" alt="Correio Mágico" class="card-img">
+                <img src="/galeria/servicos/Correio_magico.jpg" alt="Correio Mágico" class="card-img" style="object-position: 50% 20%;">
                 <div class="card-img-overlay"></div>
               </div>
               <div class="card-front-info">
@@ -233,7 +233,7 @@ const setTab = (tab) => {
           <div class="flip-card-inner">
             <div class="flip-card-front">
               <div class="card-img-wrapper">
-                <img src="\galeria\hero\Capa.jpg" alt="Sonhos em Construção" class="card-img">
+                <img src="/galeria/servicos/Sonhos_construcao.jpg" alt="Sonhos em Construção" class="card-img">
                 <div class="card-img-overlay"></div>
               </div>
               <div class="card-front-info">
@@ -259,7 +259,7 @@ const setTab = (tab) => {
           <div class="flip-card-inner">
             <div class="flip-card-front">
               <div class="card-img-wrapper">
-                <img src="\galeria\hero\Capa.jpg" alt="Escrito à Medida" class="card-img">
+                <img src="/galeria/servicos/Escrito_medida.jpg" alt="Escrito à Medida" class="card-img">
                 <div class="card-img-overlay"></div>
               </div>
               <div class="card-front-info">
@@ -458,6 +458,7 @@ const setTab = (tab) => {
   position: relative;
   width: 100%;
   height: 68%;
+  overflow: hidden;
 }
 
 .card-img {

@@ -29,7 +29,16 @@ const recusarCookies = () => {
   <transition name="slide-up">
     <div v-if="visivel" class="cookie-banner">
       <div class="cookie-content">
-        <span class="cookie-icon">🍪</span>
+        <div class="cookie-icon-wrapper">
+          <svg class="cookie-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" />
+            <path d="M8.5 8.5v.01" />
+            <path d="M16 15.5v.01" />
+            <path d="M12 12v.01" />
+            <path d="M11 17v.01" />
+            <path d="M7 13v.01" />
+          </svg>
+        </div>
         <p class="cookie-text">
           Utilizamos cookies para garantir que tens a melhor experiência mágica no nosso site. 
           Ao continuar a navegar, concordas com a nossa utilização de cookies.
@@ -63,18 +72,29 @@ const recusarCookies = () => {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  z-index: 10000; /* Fica acima de tudo, mas abaixo do WhatsApp */
+  z-index: 10000;
 }
 
 .cookie-content {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 14px;
 }
 
-.cookie-icon {
-  font-size: 1.5rem;
-  line-height: 1;
+.cookie-icon-wrapper {
+  background: #f3e8ff;
+  padding: 8px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cookie-svg {
+  width: 22px;
+  height: 22px;
+  color: #a87fff;
 }
 
 .cookie-text {

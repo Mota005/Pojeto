@@ -54,7 +54,7 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url('\public\galeria\hero\Capa.jpg');
+  background-image: url('/galeria/hero/Capa.jpg');
   background-size: cover;
   background-position: top center;
   z-index: 1;

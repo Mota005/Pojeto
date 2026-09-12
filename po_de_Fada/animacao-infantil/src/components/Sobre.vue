@@ -55,7 +55,7 @@
               </svg>
             </div>
             <h3>Detalhes</h3>
-            <p class="valor-desc">Não há fórmulas iguais para todos</p>
+            <p class="valor-desc">Não há fórmulas iguais para todos!</p>
           </div>
 
           <!-- Bloco 2: Imaginação -->
@@ -68,7 +68,7 @@
               </svg>
             </div>
             <h3>Imaginação</h3>
-            <p class="valor-desc">A brincar também se aprende</p>
+            <p class="valor-desc">A brincar também se aprende!</p>
           </div>
 
           <!-- Bloco 3: Histórias -->
@@ -81,7 +81,7 @@
               </svg>
             </div>
             <h3>Histórias</h3>
-            <p class="valor-desc">A magia de hoje são as recordações de amanhã</p>
+            <p class="valor-desc">A magia de hoje são as recordações de amanhã!</p>
           </div>
 
         </div>
