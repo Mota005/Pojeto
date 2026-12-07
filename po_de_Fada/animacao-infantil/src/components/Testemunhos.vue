@@ -13,7 +13,7 @@ const fotosEventos = ref([
   },
   {
     url: '/galeria/testemunhos/Pessoas_momentos.jpg',
-    legenda: 'Fomos espalhar sorrisos e abraços à Gala dos Resistentes (IPO) ✨'
+    legenda: 'Um privilégio fazer parte das vossas histórias, pessoas e momentos ❤️'
   },
   {
     url: '/galeria/testemunhos/Comiccon_2025.jpg',
